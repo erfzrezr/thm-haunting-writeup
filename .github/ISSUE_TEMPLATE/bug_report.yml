@@ -1,0 +1,48 @@
+name: Bug or correction
+description: Report a bug, a factual error, a broken link or an unclear passage. Do not use this for security vulnerabilities.
+title: "fix: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a report.
+
+        **Security vulnerabilities do not belong here.** A public issue discloses
+        the flaw to everyone. Use the **Security** tab and click
+        **Report a vulnerability** instead. See `SECURITY.md`.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is wrong
+      description: >-
+        For text, quote the sentence, link or table row. For code, give the command you ran
+        and its output, without real credentials or host names.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say or do
+      description: For a factual correction, link the source.
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Commit SHA you read or ran, if you have it.
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Environment
+      description: For code, the operating system and runtime version. For a display problem, the browser.
+    validations:
+      required: false

@@ -1,0 +1,27 @@
+name: Suggestion
+description: Propose an addition or an improvement to the code or the documentation.
+title: "suggestion: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not describe a security vulnerability here. Use the **Security** tab
+        and click **Report a vulnerability**. See `SECURITY.md`.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing
+      description: What were you trying to do or find that this repository does not cover?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change
+      description: Links and references are welcome.
+    validations:
+      required: false

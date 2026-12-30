@@ -1,0 +1,297 @@
+# ---------------------------------------------------------------------------
+# Secrets and credentials  (keep this block first; it matters most)
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.sample
+*.secret
+secrets.y*ml
+credentials.json
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ovpn
+*.kdbx
+*.kdb
+.netrc
+.htpasswd
+*.tfvars
+*.tfstate
+*.tfstate.*
+.aws/
+.ssh/
+
+# ---------------------------------------------------------------------------
+# Security lab artefacts  (never publish raw captures, scans, or loot)
+# ---------------------------------------------------------------------------
+# Packet captures
+*.pcap
+*.pcapng
+*.cap
+*.pcap.gz
+
+# Scanner output
+*.nmap
+*.gnmap
+*.xml
+# The blanket *.xml above targets nmap, nessus, and openvas output. It is kept
+# deliberately broad: a scan file that leaks is worse than a config file that has
+# to be re-included by hand. Plenty of project XML is legitimate, so the negations
+# below re-include it. Currently re-included: pom.xml and *.csproj anywhere,
+# docs/ (published documentation), detections/ and rules/ (Wazuh and Suricata rule
+# files), provisioning/ (agent, Sysmon, auditd, and forwarder configuration), and
+# topology/ (VirtualBox and network definition exports).
+# If a file you expect to commit does not show up in `git status`, check it with
+# `git check-ignore -v <path>` and add a negation here rather than forcing the add.
+!pom.xml
+!*.csproj
+!docs/**/*.xml
+!detections/**/*.xml
+!rules/**/*.xml
+!provisioning/**/*.xml
+!topology/**/*.xml
+nmap-*/
+nikto-*.txt
+gobuster-*.txt
+ffuf-*.json
+zap-report.*
+burp-*.json
+*.burp
+nessus-*.nessus
+*.nessus
+openvas-*.xml
+
+# Engagement data, evidence, and target-identifying material
+loot/
+scans/
+scan-output/
+evidence/
+engagement/
+target*.txt
+targets/
+hosts.txt
+subdomains.txt
+screenshots/raw/
+
+# Credential dumps, wordlists, and cracking artefacts
+hashes.txt
+*.hash
+*.potfile
+hashcat.potfile
+john.pot
+*.lst
+!requirements*.lst
+
+# Malware and exploit samples (keep out of source control by default)
+samples/
+malware/
+quarantine/
+*.bin.sample
+
+# ---------------------------------------------------------------------------
+# Build output (any language)
+# Kept in one place so it is not repeated per language section.
+# ---------------------------------------------------------------------------
+build/
+dist/
+out/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+# Bare lib/ and lib64/ are deliberately NOT ignored. In several stacks lib/ holds
+# real source. Virtualenv lib directories are already covered by the .venv/ venv/
+# env/ ENV/ entries below, and setuptools writes its copies under build/.
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+
+# Test, type, and coverage caches
+.pytest_cache/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# ML / data science artefacts
+*.ckpt
+*.pt
+*.pth
+*.h5
+*.onnx
+*.joblib
+*.pkl
+mlruns/
+wandb/
+runs/
+checkpoints/
+data/raw/
+data/interim/
+
+# ---------------------------------------------------------------------------
+# Node / JavaScript / TypeScript
+# ---------------------------------------------------------------------------
+node_modules/
+jspm_packages/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.parcel-cache/
+.vite/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.yarn/cache/
+.yarn/install-state.gz
+
+# ---------------------------------------------------------------------------
+# Containers and infrastructure
+# ---------------------------------------------------------------------------
+docker-compose.override.yml
+.terraform/
+.terraform.lock.hcl
+*.retry
+kubeconfig
+*.kubeconfig
+
+# ---------------------------------------------------------------------------
+# Logs, databases, and temporary files
+# ---------------------------------------------------------------------------
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+temp/
+
+# ---------------------------------------------------------------------------
+# Archives (usually build output or exported evidence)
+# ---------------------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# ---------------------------------------------------------------------------
+# Operating system noise
+# ---------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ---------------------------------------------------------------------------
+# Editors and IDEs
+# ---------------------------------------------------------------------------
+# Written as .vscode/* rather than .vscode/ so the negation on the next line can
+# take effect. Git does not descend into an excluded directory, so no negation can
+# re-include a file underneath a plain `.vscode/` rule.
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.history/
+.vs/
+nbproject/
+
+# ---------------------------------------------------------------------------
+# Documentation build output
+# ---------------------------------------------------------------------------
+site/
+_site/
+docs/_build/
+*.pdf.aux
+*.aux
+*.toc
+*.out
+*.synctex.gz

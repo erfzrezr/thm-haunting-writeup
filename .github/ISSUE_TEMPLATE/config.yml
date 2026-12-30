@@ -1,0 +1,21 @@
+# Issue chooser configuration.
+#
+# Blank issues are disabled so every report arrives through bug_report.yml or
+# feature_request.yml and carries the fields needed to triage it.
+#
+# There is deliberately no `contact_links:` entry for security reports. A hardcoded
+# advisory URL has to name the repository, which makes it wrong in a drop-in kit and
+# a 404 on any repository that gets the file without a rewrite. GitHub already
+# handles this natively:
+#
+#   - SECURITY.md in the repository root adds a "Report a security vulnerability"
+#     entry to this chooser automatically, pointing at the policy.
+#   - With private vulnerability reporting enabled, the Security tab exposes the
+#     "Report a vulnerability" button that SECURITY.md routes reporters to. The
+#     toggle lives in the repository settings, under Settings -> Advanced Security
+#     -> Private vulnerability reporting at the time of writing. GitHub renames
+#     that section periodically, so search the repository settings page for
+#     "private vulnerability reporting" if the breadcrumb no longer matches.
+#
+# Both are per-repository and always correct, so nothing here needs substituting.
+blank_issues_enabled: false
